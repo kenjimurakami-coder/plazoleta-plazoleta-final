@@ -9,7 +9,14 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class ObjectModel {
+
+public class UserModel {
     private Long id;
-    private String name;
+    private String nombre;
+    private String apellido;
+    private String documentoDeIdentidad;
+    private String celular;
+    private String correo;
+    private String clave;
+    private RolModel rol;
 }
