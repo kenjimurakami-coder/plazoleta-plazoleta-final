@@ -1,6 +1,7 @@
 package com.pragma.powerup.application.handler.impl;
 
 import com.pragma.powerup.application.dto.request.DishRequestDto;
+import com.pragma.powerup.application.dto.request.DishUpdateRequestDto;
 import com.pragma.powerup.application.dto.response.DishResponseDto;
 import com.pragma.powerup.application.handler.IDishHandler;
 import com.pragma.powerup.application.mapper.IDishRequestMapper;
@@ -49,5 +50,13 @@ public class DishHandler implements IDishHandler {
     @Override
     public void deleleDishById(Long id) {
         dishServicePort.deleteDishById(id);
+    }
+
+    //HU04 Update Dish
+
+    @Override
+    public void updateDish(Long id, DishUpdateRequestDto dishUpdateRequestDto) {
+        DishModel dishModel= dishRequestMapper.toDishUpdate(dishUpdateRequestDto);
+        dishServicePort.updateDish(id, dishModel);
     }
 }

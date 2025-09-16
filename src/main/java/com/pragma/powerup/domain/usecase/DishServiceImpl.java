@@ -2,10 +2,7 @@ package com.pragma.powerup.domain.usecase;
 
 import com.pragma.powerup.domain.api.ICategoryServicePort;
 import com.pragma.powerup.domain.api.IDishServicePort;
-import com.pragma.powerup.domain.exception.CategoryNotExistException;
-import com.pragma.powerup.domain.exception.OwnerAuthMustBeOwnerRestaurantException;
-import com.pragma.powerup.domain.exception.OwnerNotAuthenticatedException;
-import com.pragma.powerup.domain.exception.RestaurantNotExistException;
+import com.pragma.powerup.domain.exception.*;
 import com.pragma.powerup.domain.model.DishModel;
 import com.pragma.powerup.domain.spi.IDishPersistencePort;
 import com.pragma.powerup.domain.spi.IRestaurantPersistencePort;
@@ -66,4 +63,17 @@ public class DishServiceImpl implements IDishServicePort {
         return dishPersistencePort.getAllDishes();
     }
 
+    //HU04 UpdateDish
+
+    @Override
+    public void updateDish(Long id, DishModel dishModel) {
+        DishModel dishModel2 = dishPersistencePort.getDishById(id);
+        if(dishModel2==null) throw new DishNotExistException();
+
+        validateOwnerAuthWithOwnerRestaurant(dishModel2);
+        dishModel2.setPrecio(dishModel.getPrecio());
+        dishModel2.setDescripcion(dishModel.getDescripcion());
+
+        dishPersistencePort.saveDish(dishModel2);
+    }
 }

@@ -1,6 +1,7 @@
 package com.pragma.powerup.infrastructure.input.rest;
 
 import com.pragma.powerup.application.dto.request.DishRequestDto;
+import com.pragma.powerup.application.dto.request.DishUpdateRequestDto;
 import com.pragma.powerup.application.dto.response.DishResponseDto;
 import com.pragma.powerup.application.handler.IDishHandler;
 import io.swagger.v3.oas.annotations.Operation;
@@ -51,6 +52,7 @@ public class DishRestController {
         return ResponseEntity.ok(dishHandler.getAllDishes());
     }
 
+    //Obtener dish por id
     @Operation(summary = "Get dish by Id")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Dish returned",
@@ -64,6 +66,7 @@ public class DishRestController {
     }
 
 
+    //Eliminar un dish
     @Operation(summary = "Detele a dish")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Dish deleted", content = @Content),
@@ -73,5 +76,22 @@ public class DishRestController {
     public ResponseEntity<Void> deteteDishById(@PathVariable(value = "id") Long dishId) {
         dishHandler.deleleDishById(dishId);
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+
+    //HU04 Updatear un dish
+    @Operation(summary = "Update dish by Id, RequestBody price and description")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Dish updated",
+                    content = @Content(mediaType = "application/json",
+                            array = @ArraySchema(schema = @Schema(implementation = DishRequestDto.class)))),
+            @ApiResponse(responseCode = "404", description = "No data found", content = @Content)
+    })
+    @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('PROPIETARIO')")
+    public ResponseEntity<DishRequestDto> updateDish(@PathVariable(value = "id")Long dishId, @Valid @RequestBody DishUpdateRequestDto dishUpdateRequestDto){
+        dishHandler.updateDish(dishId, dishUpdateRequestDto);
+        return new ResponseEntity<>(HttpStatus.OK);
+
     }
 }

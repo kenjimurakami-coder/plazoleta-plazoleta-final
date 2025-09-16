@@ -1,6 +1,7 @@
 package com.pragma.powerup.application.handler;
 
 import com.pragma.powerup.application.dto.request.DishRequestDto;
+import com.pragma.powerup.application.dto.request.DishUpdateRequestDto;
 import com.pragma.powerup.application.dto.response.DishResponseDto;
 
 import java.util.List;
@@ -13,4 +14,8 @@ public interface IDishHandler {
     List<DishResponseDto> getAllDishes();
 
     void deleleDishById(Long id);
+
+    //HU04 Update Dish
+
+    void updateDish(Long id, DishUpdateRequestDto dishUpdateRequestDto);
 }
