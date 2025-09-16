@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 
-public class RestauranteModel {
+public class RestaurantModel {
 
     private Long id;
     private String nombre;
@@ -16,6 +16,6 @@ public class RestauranteModel {
     private String direccion;
     private String telefono;
     private String urlLogo;
-    private String idPropietario;
+    private Long idPropietario;
 
 }
